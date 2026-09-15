@@ -20,15 +20,15 @@ int COLORS_DEFINED;
 
 const int WINDOW_POSITION_X = 100;
 const int WINDOW_POSITION_Y = 100;
-const int WINDOW_MAX_X = 400;
-const int WINDOW_MAX_Y = 400;
+const int WINDOW_MAX_X = 800;
+const int WINDOW_MAX_Y = 800;
 
 // Specify the coordinate ranges for the world coordinates in the 2D Frame
 
 const float WORLD_COORDINATE_MIN_X = 0.0;
-const float WORLD_COORDINATE_MAX_X = 400.0;
+const float WORLD_COORDINATE_MAX_X = 800.0;
 const float WORLD_COORDINATE_MIN_Y = 0.0;
-const float WORLD_COORDINATE_MAX_Y = 400.0;
+const float WORLD_COORDINATE_MAX_Y = 800.0;
 
 
 void myglutInit( int argc, char** argv )
@@ -82,20 +82,6 @@ void display( void )
        blue  = 0;
     }
 
-    glColor3ub( red, green, blue ); 
-
-    /* define point */
-
-    p[0] = 100; 
-    p[1] = 100;
-   
-    /* plot new point */
-
-        glBegin(GL_POINTS);
-            glVertex2fv(p); 
-        glEnd();
-  
-     
      glFlush(); /* clear buffers */
 
  }
@@ -117,6 +103,24 @@ void drawBox( int x, int y )
         glFlush();
 }
 
+void drawLine(int x, int y)
+{
+        if (points.count > 1 ){
+                int a_x, a_y, b_x, b_y ;
+		coordlist_get(&points, 0, &a_x, &a_y);
+                coordlist_get(&points, 1, &b_x, &b_y);
+
+                glColor3ub(red, green, blue);
+                glBegin(GL_LINES);
+                        glVertex2i(a_x, a_y);
+                        glVertex2i(b_x, b_y);
+                glEnd();
+                glFlush();
+        }
+
+
+
+}
 
 void eraseBox( int x, int y )
 {
@@ -148,13 +152,19 @@ void mouse( int button, int state, int x, int y )
   if ( button == GLUT_LEFT_BUTTON && state == GLUT_DOWN )
      {
         printf ("%d   %d\n", x, y);
-	coordlist_append(&points, x, y);
+	coordlist_push(&points, x, y);
 	coordlist_print(&points);
         drawBox( x, y );
+	drawLine(x, y);
+     }
+    if ( button == GLUT_MIDDLE_BUTTON && state == GLUT_DOWN )
+     {
+        printf ("%d   %d\n", x, y);
+	coordlist_destroy(&points);
+        clearBox();
      }
 
 }
-
 
 void keyboard( unsigned char key, int x, int y )
 { 
