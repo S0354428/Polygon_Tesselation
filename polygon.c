@@ -149,7 +149,7 @@ void mouse( int button, int state, int x, int y )
 { 
 	y = WINDOW_MAX_Y - y;
 
-  if ( button == GLUT_LEFT_BUTTON && state == GLUT_DOWN )
+  if ( button == GLUT_RIGHT_BUTTON && state == GLUT_DOWN )
      {
         printf ("%d   %d\n", x, y);
 	coordlist_push(&points, x, y);
@@ -157,6 +157,18 @@ void mouse( int button, int state, int x, int y )
         drawBox( x, y );
 	drawLine(x, y);
      }
+
+    if ( button == GLUT_LEFT_BUTTON && state == GLUT_DOWN )
+     {
+        printf("Closing Polygon");
+	int start_x, start_y;
+	coordlist_get(&points, 0, &start_x, &start_y);
+	printf ("%d   %d\n",start_x,start_y);
+	drawLine(start_x, start_y);
+
+     }
+
+
     if ( button == GLUT_MIDDLE_BUTTON && state == GLUT_DOWN )
      {
         printf ("%d   %d\n", x, y);
