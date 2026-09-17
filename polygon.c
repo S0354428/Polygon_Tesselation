@@ -48,7 +48,7 @@ void myInit(void)
 
       glClearColor(1.0, 1.0, 1.0, 1.0); /* white background */
       glColor3f(1.0, 0.0, 0.0); /* draw in red */
-      glPointSize(10.0);
+      glPointSize(1.0);
 
       COLORS_DEFINED = 0;
 
